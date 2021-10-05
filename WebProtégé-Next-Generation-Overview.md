@@ -14,7 +14,7 @@ Executable JARs are Spring Boot Applications.  The default port can be overriden
 | [webprotege-authorization-service](https://github.com/protegeproject/webprotege-authorization-service) | Manages user roles and capabilities | 7771 | Executable JAR                                                                                                                                                         | MongoDB |
 | [webprotege-ontology-processing-service](https://github.com/protegeproject/webprotege-ontology-processing-service) | Processes uploaded ontologies by parsing them, resolving owl:imports and converting them to a format that can be quickly parsed and loaded into a project and revision history | 7772 | Executable JAR                                                                                                                                                          | MinIO |
 | [webprotege-snapshot-generator-service](https://github.com/protegeproject/webprotege-ontology-processing-service) | Generates snapshots of a particular project revision for download or downstream processing | 7773 | Executable JAR| MinIO |
-| [webprotege-gwt-api-gateway](https://github.com/protegeproject/webprotege-ontology-processing-service) | Provides a unified API for the webprotege-gwt-frontend | | Executable JAR| |
+| [webprotege-gwt-api-gateway](https://github.com/protegeproject/webprotege-ontology-processing-service) | Provides a unified API for the webprotege-gwt-frontend | 7777 | Executable JAR| |
 | [webprotege-gwt-ui](https://github.com/protegeproject/webprotege-gwt-ui) | Serves the user interface and translates requests from GWT, sent via GWT-RPC, to backend requests routed via the API Gate Way service | 8080 | WAR | |
 
 
