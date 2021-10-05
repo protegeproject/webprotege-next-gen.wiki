@@ -34,3 +34,48 @@ Executable JARs are Spring Boot Applications.  The default port can be overriden
 
  WebProtégé also requires access to the local file system for storing ontology change logs.  Change logs are currently stored using the BinaryOWL log format.  WebProtégé needs to be able to create and append changes to files in order for this functionality to be available.
 
+## Common WebProtégé Libraries
+
+The table below lists WebProtégé libraries that are common to various services
+
+| Library (Maven Artifact Id) | Description                                                  |
+| --------------------------- | ------------------------------------------------------------ |
+| webprotege-common           | Contains POJO definitions, such as ProjectId, UserId and some Java interfaces that a required by multiple services |
+| webprotege-jackson          | Jackson JSON serialization specifications for OWL API objects, e.g. axioms and class expressions, along with some JSON serialization specification WebProtege objects |
+| webprotege-ipc              | Functionality for interprocess communication of backend services |
+| webprotege-entity           | Basic data structures for OWL Entity Data Transfer Objects (DTOs) |
+| webprotege-entity-frames    | Basic data structures for OWL Entity Frame Data Transfer Objects (DTOs) |
+| webprotege-change           | Contains low level axiom change application objects such as AddAxiom and RemoveAxiom |
+| webprotege-criteria         | Contains POJOs pertaining to describing entity matching criteria |
+
+## WebProtégé API Dependencies
+
+| Dependency Name<br> (Maven Artifact Id) | Remarks                                                      | Relevant API Requests/Responses                              |
+| --------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| webprotege-authorization-service-api    | Request/Response objects for getting the authorization status for users | GetAssignedRolesResponse<br/>GetRolesRequest  <br/>GetAuthorizedSubjectsRequest<br/>GetAuthorizedSubjectsResponse<br/>GetRolesResponse<br/>GetAuthorizedResourcesRequest<br/>GetAuthorizedActionsResponse<br/>GetAuthorizedResourcesResponse<br/>GetAuthorizedActionsRequest<br/>GetAssignedRolesRequest<br/>GetAuthorizationStatusRequest<br/>GetAuthorizationStatusResponse<br/>SetAssignedRolesRequest<br/>SetAssignedRolesResponse |
+| webprotege-forms-api                    |                                                              | CopyFormDescriptorsAction<br/>CopyFormDescriptorsResult<br/>CreateEntityFromFormDataAction<br/>CreateEntityFromFormDataResult<br/>DeleteFormAction<br/>DeleteFormResult<br/>DeprecateEntityByFormAction<br/>DeprecateEntityByFormResult<br/>GetEntityCreationFormsAction<br/>GetEntityCreationFormsResult<br/>GetEntityDeprecationFormsAction<br/>GetEntityDeprecationFormsResult<br/>GetEntityFormDescriptorAction<br/>GetEntityFormDescriptorResult<br/>GetEntityFormsAction<br/>GetEntityFormsResult<br/>GetProjectFormDescriptorsAction<br/>GetProjectFormDescriptorsResult<br/>SetEntityFormDescriptorAction<br/>SetEntityFormDescriptorResult<br/>SetEntityFormsDataAction<br/>SetEntityFormsDataResult<br/>SetProjectFormDescriptorsAction<br/>SetProjectFormDescriptorsResult<br/>UpdateFormDescriptorAction<br/>UpdateFormDescriptorResult |
+| webprotege-backend-api                  | Currently a catch all.  This will gradually be divided in the long run. | GetApplicationSettingsAction<br/>GetApplicationSettingsResult<br/>SetApplicationSettingsAction<br/>SetApplicationSettingsResult<br>AddAxiomsRequest<br/>AddAxiomsResponse<br/>RemoveAxiomsRequest<br/>RemoveAxiomsResponse<br>EditAnnotationsAction<br/>EditAnnotationsResult<br/>MoveEntitiesToParentAction<br/>MoveEntitiesToParentResult<br/>SetAnnotationValueAction<br/>SetAnnotationValueResult<br/>GetProjectChangesAction<br/>GetProjectChangesResult<br/>RevertRevisionAction<br/>RevertRevisionResult<br>GetEntityCrudKitsAction<br/>GetEntityCrudKitSettingsAction<br/>GetEntityCrudKitSettingsResult<br/>GetEntityCrudKitsResult<br/>SetEntityCrudKitSettingsAction<br/>SetEntityCrudKitSettingsResult<br>LookupEntitiesResult<br/>EntityLookupResult<br/>CreateNamedIndividualsResult<br/>CreateNamedIndividualsAction<br/>CreateAnnotationPropertiesAction<br/>GetDeprecatedEntitiesResult<br/>DeleteEntitiesResult<br/>EntityLookupRequest<br/>CreateDataPropertiesResult<br/>LookupEntitiesAction<br/>CreateClassesAction<br/>CreateDataPropertiesAction<br/>GetDeprecatedEntitiesAction<br/>CreateAnnotationPropertiesResult<br/>DeleteEntitiesAction<br/>CreateClassesResult<br/>CreateObjectPropertiesResult<br/>CreateObjectPropertiesAction<br/>MergeEntitiesAction<br/>MergeEntitiesResult<br/>SetEntityDeprecatedRequest<br/>SetEntityDeprecatedResponse<br>GetHierarchyChildrenAction<br/>GetHierarchyChildrenResult<br/>GetHierarchyPathsToRootAction<br/>GetHierarchyPathsToRootResult<br/>GetHierarchyRootsAction<br/>GetHierarchyRootsResult<br/>GetHierarchySiblingsAction<br/>GetHierarchySiblingsResult<br>GetIndividualsAction<br/>GetIndividualsPageContainingIndividualAction<br/>GetIndividualsPageContainingIndividualResult<br/>GetIndividualsResult<br>GetEntityDiscussionThreadsResult<br/>CreateEntityDiscussionThreadAction<br/>DeleteCommentResult<br/>CreateEntityDiscussionThreadResult<br/>GetCommentedEntitiesResult<br/>GetEntityDiscussionThreadsAction<br/>DeleteCommentAction<br/>GetCommentedEntitiesAction<br/>SetDiscussionThreadStatusAction<br/>SetDiscussionThreadStatusResult<br/>UpdateCommentAction<br/>UpdateCommentResult<br>GetProjectLangTagsAction<br/>GetProjectLangTagsResult<br>MergeUploadedProjectAction<br/>MergeUploadedProjectResult<br>GetUploadedOntologiesAction<br/>GetUploadedOntologiesResult<br/>MergeOntologiesAction<br/>MergeOntologiesResult<br>GetOntologyAnnotationsAction<br/>GetOntologyAnnotationsResult<br/>GetRootOntologyIdAction<br/>GetRootOntologyIdResult<br/>ProcessOntologySourcesRequest<br/>ProcessOntologySourcesResponse<br/>SetOntologyAnnotationsAction<br/>SetOntologyAnnotationsResult<br>GetPerspectiveDetailsAction<br/>GetPerspectiveDetailsResult<br/>GetPerspectiveLayoutAction<br/>GetPerspectiveLayoutResult<br/>GetPerspectivesAction<br/>GetPerspectivesResult<br>ResetPerspectiveLayoutAction<br/>ResetPerspectiveLayoutResult<br/>ResetPerspectivesAction<br/>ResetPerspectivesResult<br/>SetPerspectiveDetailsAction<br/>SetPerspectiveDetailsResult<br/>SetPerspectiveLayoutAction<br/>SetPerspectiveLayoutResult<br/>SetPerspectivesAction<br/>SetPerspectivesResult<br>GetAvailableProjectsWithPermissionAction<br/>GetAvailableProjectsWithPermissionResult<br/>GetProjectPrefixDeclarationsRequest<br/>GetProjectPrefixDeclarationsResponse<br/>MoveProjectsToTrashAction<br/>MoveProjectsToTrashResult<br/>RemoveProjectFromTrashAction<br/>RemoveProjectFromTrashResult<br/>SetProjectPrefixDeclarationsAction<br/>SetProjectPrefixDeclarationsResult<br>GetProjectSettingsAction<br/>GetProjectSettingsResult<br/>SetProjectSettingsAction<br/>SetProjectSettingsResult<br>GetEntityHtmlRenderingAction<br/>GetEntityHtmlRenderingResult<br/>GetEntityRenderingAction<br/>GetEntityRenderingResult<br>GetHeadRevisionNumberAction<br/>GetHeadRevisionNumberResult<br/>GetRevisionSummariesAction<br/>GetRevisionSummariesResult<br>GetSearchSettingsAction<br/>GetSearchSettingsResult<br/>PerformEntitySearchAction<br/>PerformEntitySearchResult<br/>SetSearchSettingsAction<br/>SetSearchSettingsResult<br>GetProjectSharingSettingsAction<br/>GetProjectSharingSettingsResult<br/>SetProjectSharingSettingsAction<br/>SetProjectSharingSettingsResult<br/>CreateSnapshotRequest<br/>CreateSnapshotResponse<br>AddProjectTagAction<br/>AddProjectTagResult<br/>GetEntityTagsAction<br/>GetEntityTagsResult<br/>GetProjectTagsAction<br/>GetProjectTagsResult<br/>SetProjectTagsAction<br/>SetProjectTagsResult<br/>UpdateEntityTagsAction<br/>UpdateEntityTagsResult<br>GetEntityUsageAction<br/>GetEntityUsageResult<br>GetUserIdCompletionsAction<br/>GetUserIdCompletionsResult<br>GetProjectEntityGraphDefaultEdgeCriteriaAction<br/>GetProjectEntityGraphDefaultEdgeCriteriaResult<br/>GetUserProjectEntityGraphCriteriaAction<br/>GetUserProjectEntityGraphCriteriaResult<br/>SetEntityGraphActiveFiltersAction<br/>SetEntityGraphActiveFiltersResult<br/>SetUserProjectEntityGraphSettingsAction<br/>SetUserProjectEntityGraphSettingsResult<br>GetWatchesAction<br/>GetWatchesResult<br/>SetEntityWatchesAction<br/>SetEntityWatchesResult |
+| webprotege-entity-frame-api             | Request/Response objects for getting and updating entity frames | GetAnnotationPropertyFrameAction<br/>GetAnnotationPropertyFrameResult<br/>GetClassFrameAction<br/>GetClassFrameResult<br/>GetDataPropertyFrameAction<br/>GetDataPropertyFrameResult<br/>GetNamedIndividualFrameAction<br/>GetNamedIndividualFrameResult<br/>GetObjectPropertyFrameAction<br/>GetObjectPropertyFrameResult<br/>GetOntologyFramesAction<br/>GetOntologyFramesResult<br/>UpdateAnnotationPropertyFrameAction<br/>UpdateAnnotationPropertyFrameResult<br/>UpdateClassFrameAction<br/>UpdateClassFrameResult<br/>UpdateDataPropertyFrameAction<br/>UpdateDataPropertyFrameResult<br/>UpdateNamedIndividualFrameAction<br/>UpdateNamedIndividualFrameResult<br/>UpdateObjectPropertyFrameAction<br/>UpdateObjectPropertyFrameResult |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
