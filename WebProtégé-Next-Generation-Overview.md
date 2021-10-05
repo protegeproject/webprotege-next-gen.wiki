@@ -23,8 +23,9 @@ Executable JARs are Spring Boot Applications.  The default port can be overriden
 
 
 
-| Apache Kafka                                      | WebProtege uses asynchronous messaging for inter-service communication on the backend. This is facilitated by Apache Kafka | 9092                                   |
+| Service                                           | Description                                                  | Default Port                           |
 | ------------------------------------------------- | ------------------------------------------------------------ | -------------------------------------- |
+| [Apache Kafka](https://kafka.apache.org)          | WebProtege uses asynchronous messaging for inter-service communication on the backend. This is facilitated by Apache Kafka | 9092                                   |
 | [Apache Zoo Keeper](https://zookeeper.apache.org) | Used in combination with Apache Kafka                        | 2181                                   |
 | [MongoDB](https://www.mongodb.com)                | MongoDB is used to store a variety of json documents that represent structured information that WebProtege uses for things like forms, tags, user-roles and capabilities, user-activity, | 27019                                  |
 | [MinIO](https://min.io)                           | MinIO is used for blob storage of project snapshots (for download) and uploaded and processed ontologies. MinIO can be run locally or, more commonly, it is used as an interface to something like Amazon S3. | 9000                                   |
