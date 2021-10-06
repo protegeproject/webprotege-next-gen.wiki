@@ -47,9 +47,9 @@ The table below lists WebProtégé libraries that are common to various services
 | webprotege-change [[GitHub](https://github.com/protegeproject/webprotege-change)] | Contains low level axiom change application objects such as AddAxiom and RemoveAxiom |
 | webprotege-criteria [[GitHub](https://github.com/protegeproject/webprotege-criteria)] | Contains POJOs pertaining to describing entity matching criteria |
 
-WebProtégé Inter-Service Communication
+## WebProtégé Inter-Service Communication
 
-WebProtégé uses an asynchornous style of communication between backend services.  You can read more about it on the API documentation page.
+WebProtégé uses an asynchornous style of communication between backend services.  You can read more about it on the [API documentation page](https://github.com/protegeproject/webprotege-next-gen/wiki/WebProtégé-API).
 
 
 
