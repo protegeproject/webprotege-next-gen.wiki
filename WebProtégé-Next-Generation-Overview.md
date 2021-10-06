@@ -6,7 +6,7 @@ The newest version of WebProtege is built using a microservices architecture.  W
 
 The table below outlines the backend micro-services along with the default ports that they run on.  Any WebProtégé installation will need to set up and run these sevices along with any external dependencies.  This is currently a manual process, but going forward we will be automating the build and deployment process.
 
-Executable JARs are Spring Boot Applications.  The default port can be overriden using -Dserver.port
+Executable JARs are Spring Boot Applications.  The default port can be overriden using the `-Dserver.port`command line flag.
 
 | Service Name | Brief Description | Default Port | Form| External Dependencies |
 |--------------|-------------------|--------------|----------|--------------|
