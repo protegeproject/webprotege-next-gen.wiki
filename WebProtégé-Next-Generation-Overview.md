@@ -2,7 +2,9 @@
 
 The newest version of WebProtege is built using a microservices architecture.  We are gradually transitioning WebProtege away from being a monolithic application to one that is composed as a bunch of small services.  This will make WebProtege more extensible going forward and will allow it to scale better as we receive more and more projects on webprotege.stanford.edu and as ontologies and knowledge graphs get larger and larger.
 
-## Services
+This document gives a brief overview of the set of WebProtégé microservices and the external services that WebProtégé relies upon.
+
+## WebProtégé Microservices
 
 The table below outlines the backend micro-services along with the default ports that they run on.  Any WebProtégé installation will need to set up and run these sevices along with any external dependencies.  This is currently a manual process, but going forward we will be automating the build and deployment process.
 
@@ -19,7 +21,7 @@ Executable JARs are Spring Boot Applications.  The default port can be overriden
 
 
 
-## Third Party External Services
+## External Services
 
 WebProtégé requires the following third party services:
 
@@ -33,19 +35,6 @@ WebProtégé requires the following third party services:
 | [Keycloak](https://www.keycloak.org)              | Provides authentication services                             | 8080                                   |
 
  WebProtégé also requires access to the local file system for storing ontology change logs.  Change logs are currently stored using the BinaryOWL log format.  WebProtégé needs to be able to create and append changes to files in order for this functionality to be available.
-
-## Common WebProtégé Libraries
-
-The table below lists WebProtégé libraries that are common to various services
-
-| Library (Maven Artifact Id)                                  | Description                                                  |
-| ------------------------------------------------------------ | ------------------------------------------------------------ |
-| webprotege-common [[GitHub](https://github.com/protegeproject/webprotege-common)] | Contains POJO definitions, such as ProjectId, UserId and some Java interfaces that a required by multiple services.  All Java-based services will likely require this dependency. |
-| webprotege-jackson [[GitHub](https://github.com/protegeproject/webprotege-jackson)] | Jackson JSON serialization specifications for OWL API objects, e.g. axioms and class expressions, along with some JSON serialization specification WebProtege objects. All Java-based services will likely require this dependency. |
-| webprotege-ipc [[GitHub](https://github.com/protegeproject/webprotege-ipc)] | Functionality for interprocess communication of backend services.  All Java-based services will likely require this dependency. |
-| webprotege-entity [[GitHub](https://github.com/protegeproject/webprotege-entity)] | Basic data structures for OWL Entity Data Transfer Objects (DTOs) |
-| webprotege-change [[GitHub](https://github.com/protegeproject/webprotege-change)] | Contains low level axiom change application objects such as AddAxiom and RemoveAxiom |
-| webprotege-criteria [[GitHub](https://github.com/protegeproject/webprotege-criteria)] | Contains POJOs pertaining to describing entity matching criteria |
 
 ## WebProtégé Inter-Service Communication
 
