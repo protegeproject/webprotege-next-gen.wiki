@@ -10,6 +10,8 @@ The table below outlines the backend micro-services along with the default ports
 
 Executable JARs are Spring Boot Applications.  The default port can be overriden using the `server.port` configuration property.
 
+Services may be started in any order.  External dependencies should be available before services are started.
+
 | Service Name | Brief Description and Relevant Configuration Properties | Default Port | Form| External Dependencies |
 |--------------|-------------------|--------------|----------|--------------|
 | [webprotege-backend](https://github.com/protegeproject/webprotege-backend) | Represents the current backend monolith.  We are gradually transitioning away from this monolithic service using the strangler vine pattern [[Fowler](https://martinfowler.com/bliki/StranglerFigApplication.html), [Richardson](https://microservices.io/patterns/refactoring/strangler-application.html)].  Note that the current backend lies on the "spring" branch.<br><br>Use `spring.data.mongodb.uri`to configure the connection to MongoDB.<br><br>Snapshot builds are available [here](https://oss.sonatype.org/content/repositories/snapshots/edu/stanford/protege/webprotege-backend/). | 7770 | Spring Boot Application (Executable JAR)                                                                                                                                 | MongoDB, MinIO |
