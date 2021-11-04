@@ -10,7 +10,9 @@ The table below outlines the backend micro-services along with the default ports
 
 Executable JARs are Spring Boot Applications.  The default port can be overriden using the `server.port` configuration property.
 
-Services may be started in any order.  External dependencies should be available before services are started.
+External dependencies should be available before services are started but thereafter services may be started in any order.  Services are implemented as executable JAR files and may be started in the usual way  (`java -jar <JAR FileName>`) with configuration properties specified as command line arguments in the usual way (using the `-D` flag).
+
+The WebProtégé front-end is currently implemented as a Google Web Toolkit (GWT) application.  This is a servlet-container based application and should be run using a servlet container, such as Tomcat.  It also must be run using Java 11.
 
 | Service Name | Brief Description and Relevant Configuration Properties | Default Port | Form| External Dependencies |
 |--------------|-------------------|--------------|----------|--------------|
@@ -20,6 +22,10 @@ Services may be started in any order.  External dependencies should be available
 | [webprotege-snapshot-generator-service](https://github.com/protegeproject/webprotege-ontology-processing-service) | Generates snapshots of a particular project revision for download or downstream processing.<br><br> The following configuration properties should be specified when running this service:  `webprotege.directories.data`, `minio.clientKey`, `minio.clientSecret`, `minio.endPoint`<br><br>Snapshot builds are available [here](https://oss.sonatype.org/content/repositories/snapshots/edu/stanford/protege/webprotege-snapshot-generator-service/). | 7773 | Spring Boot Application (Executable JAR) | MinIO |
 | [webprotege-gwt-api-gateway](https://github.com/protegeproject/webprotege-ontology-processing-service) | Provides a unified API for the webprotege-gwt-frontend.<br><br>The following configuration properties should be specified: `security.oauth2.resourceserver.jwt.issuer-uri`, which should specify the URL to the keycloak server (e.g. `http://localhost:8180/auth/realms/webprotege`)<br><br>Snapshot builds are available [here](https://oss.sonatype.org/content/repositories/snapshots/edu/stanford/protege/webprotege-gwt-api-gateway/). | 7777 | Spring Boot Application (Executable JAR) | |
 | [webprotege-gwt-ui](https://github.com/protegeproject/webprotege-gwt-ui) | Serves the user interface and translates requests from GWT, sent via GWT-RPC, to backend requests routed via the API Gate Way service.  **Note that this must be run under Java 11** (it will not work with later versions of Java due to illegal reflective access errors) | 8080 | WAR | |
+
+
+
+## WebProtégé Architecture
 
 The following diagram gives a flavor of the over all design of WebProtégé 
 
