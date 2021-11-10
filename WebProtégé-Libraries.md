@@ -13,7 +13,7 @@ The table below lists WebProtégé Java libraries that are common to various ser
 | webprotege-change [[GitHub](https://github.com/protegeproject/webprotege-change)] | Contains low level axiom change application objects such as AddAxiom and RemoveAxiom.<br><br>`git clone https://github.com/protegeproject/webprotege-change.git` |
 | webprotege-criteria [[GitHub](https://github.com/protegeproject/webprotege-criteria)] | Contains POJOs pertaining to describing entity matching criteria.<br><br>`git clone https://github.com/protegeproject/webprotege-criteria.git` |
 | webprotege-forms [[GitHub](https://github.com/protegeproject/webprotege-forms)] | Contains data structures for form representation and form related commands.<br><br>`git clone https://github.com/protegeproject/webprotege-forms.git` |
+| webprotege-backend-api [[GitHub](https://github.com/protegeproject/webprotege-backend-api)] | Contains backend monolith calls and related data structures.<br/><br/>`git clone https://github.com/protegeproject/webprotege-backend-api.git` |
 | webprotege-revision-manager [[GitHub](https://github.com/protegeproject/webprotege-revision-manager)] | Contains functionality for reading a binary OWL based revision history.<br><br>`git clone https://github.com/protegeproject/webprotege-revision-manager.git` |
-| webprotege-backend-api [[GitHub](https://github.com/protegeproject/webprotege-backend-api)] | Contains backend monolith calls and related data structures.<br><br>`git clone https://github.com/protegeproject/webprotege-backend-api.git` |
 
 ## 
