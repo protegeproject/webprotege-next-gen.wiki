@@ -2,6 +2,8 @@
 
 The table below lists WebProtégé Java libraries that are common to various services.  The libraries should be built in the specified order.  For each library you can clone the repository that houses the library, switch to the directory that was cloned and then run `mvn clean install`.
 
+A complete list of repositories containing libraries is [here](https://github.com/search?q=topic%3Awebprotege-library+org%3Aprotegeproject+fork%3Atrue)
+
 | Library (Maven Artifact Id)                                  | Description/Notes                                            |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | webprotege-common [[GitHub](https://github.com/protegeproject/webprotege-common)] | Contains POJO definitions, such as ProjectId, UserId and some Java interfaces that a required by multiple services.  All Java-based services will likely require this dependency.<br><br>`git clone https://github.com/protegeproject/webprotege-common.git` |
