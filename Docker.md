@@ -4,7 +4,7 @@ WebProtégé microservices run in containers, with one service per container.  W
 
 Images for WebProtégé microservices may found on Docker Hub.  
 
-To build services you will need to have Docker Desktop installed along with Maven.
+To build services you will need to have the docker daemon running.  You will also need to have Maven.
 
 All services except the `webprotege-gwt-ui` service can be built using the `mvn clean spring-boot:build-image` command.  For example, to build the webprotege-authorization-service:
 
