@@ -11,7 +11,7 @@ All services except the `webprotege-gwt-ui` service can be built using the `mvn 
 1) Clone the webprotege-authorization-service repository, `git clone https://github.com/protegeproject/webprotege-authorization-service.git`
 2) Change to the cloned webprotege-authorization-service directory: `cd webprotege-authorization-service`.
 3) Build the image: `mvn clean spring-boot:build-image`.  
-Note that if you encounter the error, _"Execution default-cli of goal org.springframework.boot:spring-boot-maven-plugin:2.5.3:build-image failed: Connection to the Docker daemon at 'localhost' failed with error "[2] No such file or directory"_; ensure the Docker daemon is running and accessible" this means that Docker Desktop is not running.  You should start it and execute the build command again.
+Note that if you encounter the error, _"Execution default-cli of goal org.springframework.boot:spring-boot-maven-plugin:2.5.3:build-image failed: Connection to the Docker daemon at 'localhost' failed with error [2] No such file or directory; ensure the Docker daemon is running and accessible"_ this means that Docker Desktop is not running.  You should start it and execute the build command again.
 
 ## Docker Compose
 
