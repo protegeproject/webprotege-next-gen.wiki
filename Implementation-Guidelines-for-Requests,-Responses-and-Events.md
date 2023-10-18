@@ -1,10 +1,10 @@
 This page provides some details on naming conventions for Requests, Responses and Events.  
 
-Requests are messages that are posted/delivered on message channels.  Each type of request defines a channel name that is unique to that type of the request.  Thus, RequestX will have a different channel name to the channel name for RequestY. 
+**Requests** are messages delivered through message channels. Each request type is associated with a unique channel name. Therefore, RequestX will have a distinct channel name from RequestY.
 
-Responses are also messages that are posted/delivered on message channels.  The name of a channel that a response is posted to is derived  from the request channel that the response is associated with by taking the request channel name and appending `-replies` to it.
+**Responses** are also messages delivered via message channels. The channel name for a response is derived from the associated request channel. This is derived by appending "-replies" to the request channel name.
 
-Events are also messages that a posted/delivered on message channels.  Each type of event defines a chanel name that is unique to that type of event.  This, EventX will have a different channel name to EventY. 
+**Events** are messages delivered through message channels as well. Each event type has its own unique channel name. Hence, EventX will have a different channel name compared to EventY.
 
 ## Requests
 
