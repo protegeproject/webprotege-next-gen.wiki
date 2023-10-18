@@ -11,6 +11,26 @@ This page provides some details on naming conventions for Requests, Responses an
 - The channel name should be stored in a field constant (public static final String) named `CHANNEL`.
 - Each implementing Java record MUST be annotated with the Jackson `@JsonTypeName` annotation and this should have a value that is equal to the request channel name.  The CHANNEL constant can be used for the value of the `@JsonTypeName` annotation.
 
+
+The Java record below shows an example request.
+
+
+```java
+@JsonTypeName(CHANNEL)
+public record CreateSnapshotRequest(@JsonProperty("projectId") ProjectId projectId,
+                                    @JsonProperty("revisionNumber") RevisionNumber revisionNumber,
+                                    @JsonProperty("documentFormat") DocumentFormat documentFormat,
+                                    @JsonProperty("fileName") String fileName) implements ProjectRequest<CreateSnapshotResponse> {
+
+    public static final String CHANNEL = "webprotege.snapshots.CreateSnapshot";
+
+    @Override
+    public String getChannel() {
+        return CHANNEL;
+    }
+}
+```
+
 ## Responses
 
 - A `Response` object is a message object that is used to reply to a request.
