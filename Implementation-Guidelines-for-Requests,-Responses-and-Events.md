@@ -7,8 +7,9 @@ This page provides some details on naming conventions for Requests, Responses an
 - Requests should implement either the `Request` interface (`edu.stanford.protege.webprotege.common.Request`) or the more specific `ProjectRequest` interface (edu.stanford.protege.webprotege.common.ProjectRequest).
 - The Java record that implements the Request should have a name that is suffixed with "Request".  For example, "GetSomethingRequest". 
 - Each field in the implementing record should be annotated with a `@JsonProperty` annotation.
-- Each type of request has a specific channel name.  For builtin WebProtege requests this name should be prefixed with `webprotege.` and the suffix should be the the name of the Java record without the "Request" suffix.  For example, for "GetSomethingRequest" the channel name could be "webprotege.myrequests.GetSomething".  The channel name should be stored in a public static final String field constant.
-- Each implementing Java record MUST be annotated with the Jackson `@JsonTypeName` annotation and this should have a value that is equal to the request channel name.
+- Each type of request has a specific channel name.  For builtin WebProtege requests this name should be prefixed with `webprotege.` and the suffix should be the the name of the Java record without the "Request" suffix.  For example, for "GetSomethingRequest" the channel name could be "webprotege.myrequests.GetSomething".  
+- The channel name should be stored in a field constant (public static final String) named `CHANNEL`.
+- Each implementing Java record MUST be annotated with the Jackson `@JsonTypeName` annotation and this should have a value that is equal to the request channel name.  The CHANNEL constant can be used for the value of the `@JsonTypeName` annotation.
 
 ## Responses
 
@@ -26,5 +27,6 @@ This page provides some details on naming conventions for Requests, Responses an
 - Java records are ideal for implementing events.
 - Events should implement either the `Event` interface (`edu.stanford.protege.webprotege.common.Event`) or the more specific `ProjectEvent` interface (edu.stanford.protege.webprotege.common.ProjectEvent`).  Project events are events that pertain to specific WebProtege projects and this more specific interace should be implemented for project events.
 - The Java record that implements the Event should have a name that is suffixed with "Event", for example, "SomethingHappenedEvent".
-- Each type of event has an associated unique channel for the type.  For buitin WebProtege events the name of the channel should be prefixed with "webprotege.events." and end with the name of the event but should NOT include the "Event" suffix, for example, "webprotege.events.SomethingHappened".
-- Each implementing Java record MUST be annotated with the Jackson `@JsonTypeName` annotation and this should have a value that is equal to the channel name.
+- Each type of event has an associated unique channel for the type.  For buitin WebProtege events the name of the channel should be prefixed with "webprotege.events." and end with the name of the event but should NOT include the "Event" suffix, for example, "webprotege.events.SomethingHappened".  
+- The channel name should be stored in a field constant (public static final String) named `CHANNEL`.
+- Each implementing Java record MUST be annotated with the Jackson `@JsonTypeName` annotation and this should have a value that is equal to the channel name.  The CHANNEL constant can be used for the value of the `@JsonTypeName` annotation.
