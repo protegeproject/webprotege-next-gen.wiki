@@ -58,3 +58,19 @@ public record CreateSnapshotResponse(@JsonProperty("snapshotStorageCoordinates")
 - Each type of event has an associated unique channel for the type.  For buitin WebProtege events the name of the channel should be prefixed with "webprotege.events." and end with the name of the event but should NOT include the "Event" suffix, for example, "webprotege.events.SomethingHappened".  
 - The channel name should be stored in a field constant (public static final String) named `CHANNEL`.
 - Each implementing Java record MUST be annotated with the Jackson `@JsonTypeName` annotation and this should have a value that is equal to the channel name.  The CHANNEL constant can be used for the value of the `@JsonTypeName` annotation.
+
+
+```java
+@JsonTypeName(CHANNEL)
+public record DiscussionThreadCreatedEvent(EventId eventId,
+                                           ProjectId projectId,
+                                           EntityDiscussionThread discussionThread) implements ProjectEvent {
+
+    public static final String CHANNEL = "webprotege.events.discussions.DiscussionThreadCreated";
+
+    @Override
+    public String getChannel() {
+        return CHANNEL;
+    }
+}
+```
