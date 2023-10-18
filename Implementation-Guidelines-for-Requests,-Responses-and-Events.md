@@ -74,3 +74,7 @@ public record DiscussionThreadCreatedEvent(EventId eventId,
     }
 }
 ```
+
+## Overall Naming Coordination
+
+In summary, for some operation/action `CreateWidget` there could be three Java records (or classes): `CreateWidgetRequest`, `CreateWidgetResponse` and `WidgetCreatedEvent`.  The channel name for the request could be `webprotege.widgets.CreateWidget` and the chanel name for the events could be `webprotege.events.widgets.WidgetCreated`.
