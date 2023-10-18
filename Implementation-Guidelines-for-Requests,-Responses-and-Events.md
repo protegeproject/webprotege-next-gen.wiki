@@ -40,6 +40,14 @@ public record CreateSnapshotRequest(@JsonProperty("projectId") ProjectId project
 - Each field in the implementing record should be annotated with a `@JsonProperty` annotation.
 - Each implementing Java record MUST be annotated with the Jackson `@JsonTypeName` annotation and this should have a value that is equal to the response channel name.
 
+The Java record below shows an implementation of a response (to the above request).
+
+```java
+@JsonTypeName("webprotege.snapshots.CreateSnapshot")
+public record CreateSnapshotResponse(@JsonProperty("snapshotStorageCoordinates") SnapshotStorageCoordinates snapshotStorageCoordinates) implements Response {
+
+}
+```
 
 ## Events
 
