@@ -37,7 +37,7 @@ public class MyServiceApplication {
 
 ## Inter-Service Communication
 
-WebProtégé uses an asynchronous messaging for communication between services implemented on top of Apache Kafka.  
+WebProtégé uses an asynchronous messaging for communication between services implemented on top of Apache Pulsar.  
 
 Messages, which consist of a payload and a set of message headers are posted to a *channels* where they are picked off by listeners who are interested in them and can handle them.  You can read more about this on the [API Wiki Page](https://github.com/protegeproject/webprotege-next-gen/wiki/WebProtégé-API).  
 
