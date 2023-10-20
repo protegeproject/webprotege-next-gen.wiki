@@ -222,4 +222,20 @@ Command handler classes, such as the one above should simply be implemented in a
 
 ## Mandatory Configuration Properties
 
-Your service must specify the `spring.application.name` configuration property.  This property is used by the IPC framework to determine the name of reply channels.
+Your service must specify the `spring.application.name` configuration property.  This property is used by the IPC framework to determine the name of reply channels.  You should also set the following properties:
+
+```properties
+# The application name must be set
+spring.application.name=MyApplicationService
+
+# The name of the Pulsar tenant to use.  In a production setting this should usually be webprotege
+webprotege.pulsar.tenant=webprotege
+
+# URLs for the Pulsar connection:
+
+# The Pulsar HTTP service URL
+webprotege.pulsar.serviceHttpUrl=http://localhost:8080
+
+# The Pulsar service URL
+webprotege.pulsar.serviceUrl=pulsar://localhost:6650
+```
