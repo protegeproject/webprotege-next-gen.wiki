@@ -46,7 +46,7 @@ There are two main styles of interaction that WebProtégé supports:
 1) **Command-Based** (Request/Response) – A *request* message is posted to a channel.  Some handler for the request, that is listening to that channel, pulls the request message from the queue for the channel, handles it and then submits a response to a *reply channel*.  The original requester that posted the request listens for *responses* on the reply channel.
 2) **Event-Based** – A service publishes events to a channel and these events can be listened out for and handled by anyother service that is interested in them.  This is a one-to-many broadcast pattern.
 
-The `webprotege-ipc` dependency contains functionality for executing these asynchronous calls.  It takes care of matching up replies to requests using correlation ids and hides away the underlying  Apache Kafka details.
+The `webprotege-ipc` dependency contains functionality for executing these asynchronous calls.  It takes care of matching up replies to requests using correlation ids and hides away the underlying  Apache Pulsar details.
 
 ## Request and Response Classes
 
@@ -222,10 +222,4 @@ Command handler classes, such as the one above should simply be implemented in a
 
 ## Mandatory Configuration Properties
 
-Your service must specify the `spring.application.name` configuration property.  This property is used by the IPC framework to determine the name of reply channels.  Your service must also specify the `spring.kafka.consumer.group-id` property.  We recommend that you set this to the value of your application name.  An example of this is provided below.  This would be placed in the `application.properties` file in the maven `resources` directory.  
-
-```properties
-spring.application.name=MyTestApp
-spring.kafka.consumer.group-id=${spring.application.name}
-```
-
+Your service must specify the `spring.application.name` configuration property.  This property is used by the IPC framework to determine the name of reply channels.
