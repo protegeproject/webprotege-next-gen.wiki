@@ -1,6 +1,6 @@
 # The WebProtégé API
 
-The WebProtégé backend uses asynchronous messaging for communication between services.  We use Apache Kafka for the messaging infrastructure.  In what follows we talk about this messaging infrastructure in quite a general way, referring to message *channels* which are implemented in Apache Kafka as *topics*. 
+The WebProtégé backend uses asynchronous messaging for communication between services.  We use Apache Pulsar for the messaging infrastructure.  In what follows we talk about this messaging infrastructure in quite a general way, referring to message *channels* which are implemented in Apache Pulsar as *topics*. 
 
 In order to set the scene of how this works we'll take a look at a brief example.  What would be a traditional WebAPI call to an endpoint is made by posting a *request* message to a message channel.  We would then receive a *response* message to this request some time later on another message channel.  The names of request message channels are specified as part of the WebProtégé API, while response message channels are caller specific.  That is responses are posted to a message channel that is specified by the caller.
 
