@@ -37,7 +37,7 @@ public class MyServiceApplication {
 
 ## Inter-Service Communication
 
-WebProtégé uses an asynchronous messaging for communication between services implemented on top of Apache Pulsar.  
+WebProtégé employs an asynchronous messaging system to facilitate communication among services built on the foundation of Apache Pulsar.  Apache Pulsar is an open-source distributed messaging and event streaming platform that is designed to provide reliable and efficient communication between different parts of a software system. It is commonly used for data and event streaming, and it offers features like publish-subscribe and message queuing.  
 
 Messages, which consist of a payload and a set of message headers are posted to a *channels* where they are picked off by listeners who are interested in them and can handle them.  You can read more about this on the [API Wiki Page](https://github.com/protegeproject/webprotege-next-gen/wiki/WebProtégé-API).  
 
