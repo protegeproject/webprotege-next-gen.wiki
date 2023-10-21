@@ -2,7 +2,7 @@
 
 The WebProtégé backend uses asynchronous messaging for communication between services.  We use Apache Pulsar for the messaging infrastructure.  In what follows we talk about this messaging infrastructure in quite a general way, referring to message *channels* which are implemented in Apache Pulsar as *topics*. 
 
-In order to set the scene of how this works we'll take a look at a brief example.  What would be a traditional WebAPI call to an endpoint is made by posting a *request* message to a message channel.  We would then receive a *response* message to this request some time later on another message channel.  The names of request message channels are specified as part of the WebProtégé API, while response message channels are caller specific.  That is responses are posted to a message channel that is specified by the caller.
+To illustrate how this process works, let's consider a brief example. A typical WebAPI call to an endpoint involves sending a request message through one message channel, and subsequently, a response message is received at a later time via another message channel. The request message channels are predefined as part of the WebProtégé API, while the response message channels are determined by the caller. In other words, the responses are directed to the message channel specified by the caller.
 
 Both requests and responses are messages that have *payloads* and *headers*.  Message payloads are represented using JSON.  They contain information that is specific to a request.  Message headers are used for message routing (specifying a return message channel, for example) and authorization details.  
 
