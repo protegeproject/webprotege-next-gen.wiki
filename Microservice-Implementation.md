@@ -123,8 +123,26 @@ public void doSomething() {
     var futureResponse = executor.execute(request, executionContext);
 
     // There are various (non-blocking) ways to handle CompletableFutures.  Here we
-    // just block using the "get" method until we have the response.
-    var clsFrame = futureResponse.get();
+    // just block using the "get" method until we have the response.  We handle any exceptions
+    // here too.  There are two types:  An InterruptedException, which comes from our blocking
+    // call to "get", and an ExecutionException, which contains a reference to anything thrown
+    // by the handling of the request itself.  The ExecutionException contains a cause that is
+    // intended to be a CommandExecutionException.  This exception essentially contains an HTTP
+    // status code that indicates the problem that occurred.
+    try {
+       var clsFrame = futureResponse.get();
+    } catch (InterruptedException e) {
+        // Handle Interrupted Exception
+    } catch (ExecutionException e) {
+        // Handle Execution Exception.
+        if(e.getCause() instanceof CommandExecutionException ex) {
+            var httpStatusCode = ex.getStatusCode();
+            var httpReasonPhrase = ex.getMessage();
+        }
+        else {
+            // Some other error was thrown
+        }
+    }
 }
 
 ```
