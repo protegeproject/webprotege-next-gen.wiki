@@ -37,9 +37,9 @@ public class MyServiceApplication {
 
 ## Inter-Service Communication
 
-WebProtégé employs an asynchronous messaging system to facilitate communication among services built on the foundation of Apache Pulsar.  Apache Pulsar is an open-source distributed messaging and event streaming platform that is designed to provide reliable and efficient communication between different parts of a software system. It is commonly used for data and event streaming, and it offers features like publish-subscribe and message queuing.  
+WebProtégé employs an asynchronous messaging system to facilitate communication among services built on the foundation of RabbitMQ.  RabbitMQ is an open-source distributed messaging and event streaming platform that is designed to provide reliable and efficient communication between different parts of a software system. It is commonly used for data and event streaming, and it offers features like publish-subscribe and message queuing.  
 
-Messages, which consist of a payload and a set of message headers are posted to a *channels* where they are picked off by listeners who are interested in them and can handle them.  You can read more about this on the [API Wiki Page](https://github.com/protegeproject/webprotege-next-gen/wiki/WebProtégé-API).  
+Conceptually, messages, which consist of a payload and a set of message headers are posted to a *channels* where they are picked off by listeners who are interested in them and can handle them.  You can read more about this on the [API Wiki Page](https://github.com/protegeproject/webprotege-next-gen/wiki/WebProtégé-API).  
 
 There are two main styles of interaction that WebProtégé supports:
 
@@ -237,23 +237,3 @@ public class GetClassFrameCommandHandler implements CommandHandler<GetClassFrame
 First off, the handler is annotated with the `WebProtegeHandler` annotation. Next, the command handler specifies the channels that it listens to through the implementation of the `getChannelName` method.  It als provides the class of supported requests with the `getRequestClass` method.  Finally, the `handleRequest` method does the work of actually handling the request and returning a response.  This method has a `GetClassFrameRequest` parameter, representing the actual request, and an `ExecutionContext` parameter, which contains details of the user making the request.
 
 Command handler classes, such as the one above should simply be implemented in a *sub-package* of the package containing the Spring Boot application class.  The handler will automatically be picked up and registered during component scanning at start-up.
-
-## Mandatory Configuration Properties
-
-Your service must specify the `spring.application.name` configuration property.  This property is used by the IPC framework to determine the name of reply channels.  You should also set the following properties:
-
-```properties
-# The application name must be set
-spring.application.name=MyApplicationService
-
-# The name of the Pulsar tenant to use.  In a production setting this should usually be webprotege
-webprotege.pulsar.tenant=webprotege
-
-# URLs for the Pulsar connection:
-
-# The Pulsar HTTP service URL
-webprotege.pulsar.serviceHttpUrl=http://localhost:8080
-
-# The Pulsar service URL
-webprotege.pulsar.serviceUrl=pulsar://localhost:6650
-```
