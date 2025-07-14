@@ -10,6 +10,58 @@ A WebProtégé service implementation, as described below, requires Java 16, or 
 
 You should begin by creating a skeleton Spring Boot Application project.  To do this you can use Spring Initializer at https://start.spring.io.  A WebProtégé service doesn't require the addition any specific Spring Boot dependencies when creating a project with the Spring Initializer.  If you need other dependencies for your service, such as Spring Data MongoDB, you should add what is necessary here.
 
+## Helpful Maven Plugins
+
+You can configure the `exec-maven-plugin` in your `pom.xml` to build and install a Docker image locally as part of the Maven build.  The XML config for the plugin is shown below. The plugin is set up to run on `mvn package`, triggering the Docker image build and local installation automatically.
+
+
+```xml
+<?xml version="1.0"?>
+<plugin>
+	<groupId>org.codehaus.mojo</groupId>
+	<artifactId>exec-maven-plugin</artifactId>
+	<version>3.3.0</version>
+	<executions>
+		<execution>
+			<id>docker-build</id>
+			<phase>package</phase>
+			<goals>
+				<goal>exec</goal>
+			</goals>
+			<configuration>
+				<executable>docker</executable>
+				<workingDirectory>${project.basedir}</workingDirectory>
+				<arguments>
+					<argument>build</argument>
+					<argument>-f</argument>
+					<argument>Dockerfile</argument>
+					<argument>--build-arg</argument>
+					<argument>JAR_FILE=${project.artifactId}-${project.version}.jar</argument>
+					<argument>-t</argument>
+					<argument>protegeproject/${project.artifactId}:${project.version}</argument>
+					<argument>.</argument>
+				</arguments>
+			</configuration>
+		</execution>
+		<execution>
+			<id>docker-push</id>
+			<phase>install</phase>
+			<goals>
+				<goal>exec</goal>
+			</goals>
+			<configuration>
+				<executable>docker</executable>
+				<workingDirectory>${project.basedir}</workingDirectory>
+				<arguments>
+					<argument>push</argument>
+					<argument>protegeproject/${project.artifactId}:${project.version}</argument>
+				</arguments>
+			</configuration>
+		</execution>
+	</executions>
+</plugin>
+```
+
 ## Basic Dependencies and Application Configuration
 
 Most services will require the following WebProtégé-specific libraries as dependencies.  You should add these to your pom file in the usual way and you should import the specified Spring configurations as shown below (using an `@Imports`annotation on your Spring Boot Application class).
