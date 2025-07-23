@@ -205,7 +205,7 @@ public void doSomething() {
 
 *Events* in WebProtégé are messages that are posted and handled asynchronously by listeners.  Like *requests*, a specific type of event is posted to a specific channel.  For example, the `OntologyChanged`  is posted to the channel, `webprotege.projects.events.OntologyChanged`.  Thus, listeners must listen to a particular channel to receive particular types of events.  
 
-Events can be handled by creating a Java class that implements `edu.stanford.protege.webprotege.ipc.EventHandler `and is marked with the `@WebProtegeHandler`annotation.  If such a class is placed in a sub-package of the service Spring Boot Application then the handler will be auto-discovered and automatically registered.
+Events can be handled by creating a Java class that implements `edu.stanford.protege.webprotege.ipc.EventHandler `and is marked with the `@WebProtegeHandler`annotation.  If such a class is placed in a sub-package of the service Spring Boot Application then the handler will be auto-discovered and automatically registered. **You MUST also set the `webprotege.rabbitmq.event-subscribe` application property to have a value of `true`** (services do not listen to events by default).
 
 Handlers for events are named so that it is possible to have multiple handlers for the same event registered in a single service.  The code below shows an example handler that handles `OntologyChanged` events.
 
